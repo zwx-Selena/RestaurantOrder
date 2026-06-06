@@ -1,0 +1,17 @@
+<resources>
+    <!-- Base application theme. -->
+    <style name="Theme.RestaurantOrder.NoActionBar" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!-- Primary brand color. -->
+        <item name="colorPrimary">@color/primary_color</item>
+        <item name="colorPrimaryVariant">@color/primary_color</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <!-- Secondary brand color. -->
+        <item name="colorSecondary">@color/primary_color</item>
+        <item name="colorSecondaryVariant">@color/primary_color</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <!-- Status bar color. 把状态栏也改成橙色，和你的界面统一 -->
+        <item name="android:statusBarColor">@color/primary_color</item>
+        <!-- 状态栏文字颜色改成白色 -->
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

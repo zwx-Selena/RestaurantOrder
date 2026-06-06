@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">美食订餐</string>
+    <string name="home">首页</string>
+    <string name="category">分类</string>
+    <string name="cart">购物车</string>
+    <string name="mine">我的</string>
+    <string name="balance">账户余额</string>
+    <string name="recharge">充值</string>
+    <string name="account_pay">账户支付</string>
+    <string name="scan_pay">扫码支付</string>
+    <string name="pay_success">支付成功</string>
+    <string name="add_to_cart">加入购物车</string>
+    <string name="settlement">结算</string>
+    <string name="order_history">订单历史</string>
+</resources>
