@@ -6,6 +6,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -29,7 +30,7 @@ public class CartFragment extends Fragment {
     private CartAdapter cartAdapter;
     private TextView tvTotalPrice;
     private Button btnSettle;
-    private TextView tvEmpty;
+    private LinearLayout layoutEmpty;
 
     @Nullable
     @Override
@@ -38,7 +39,7 @@ public class CartFragment extends Fragment {
         cartRecyclerView = view.findViewById(R.id.cart_recycler_view);
         tvTotalPrice = view.findViewById(R.id.tv_total_price);
         btnSettle = view.findViewById(R.id.btn_settle);
-        tvEmpty = view.findViewById(R.id.tv_empty);
+        layoutEmpty = view.findViewById(R.id.layout_empty);
         return view;
     }
 
@@ -84,11 +85,11 @@ public class CartFragment extends Fragment {
         cartAdapter.setData(cartList);
 
         if (cartList.isEmpty()) {
-            tvEmpty.setVisibility(View.VISIBLE);
+            layoutEmpty.setVisibility(View.VISIBLE);
             cartRecyclerView.setVisibility(View.GONE);
             tvTotalPrice.setText("¥0.00");
         } else {
-            tvEmpty.setVisibility(View.GONE);
+            layoutEmpty.setVisibility(View.GONE);
             cartRecyclerView.setVisibility(View.VISIBLE);
             double total = DataManager.getInstance(getContext()).getCartTotal();
             tvTotalPrice.setText(String.format("¥%.2f", total));

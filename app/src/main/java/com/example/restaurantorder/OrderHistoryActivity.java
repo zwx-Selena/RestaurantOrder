@@ -7,6 +7,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import com.example.restaurantorder.adapter.OrderAdapter;
@@ -17,7 +18,7 @@ import java.util.List;
 public class OrderHistoryActivity extends AppCompatActivity {
 
     private RecyclerView orderRecyclerView;
-    private TextView tvEmptyOrder;
+    private LinearLayout layoutEmptyOrder;
     private OrderAdapter adapter;
     private List<Order> orderList;
 
@@ -35,15 +36,15 @@ public class OrderHistoryActivity extends AppCompatActivity {
         });
 
         orderRecyclerView = findViewById(R.id.order_recycler_view);
-        tvEmptyOrder = findViewById(R.id.tv_empty_order);
+        layoutEmptyOrder = findViewById(R.id.layout_empty_order);
         orderRecyclerView.setLayoutManager(new LinearLayoutManager(this));
 
         orderList = DataManager.getInstance(this).getOrderList();
         if (orderList.isEmpty()) {
-            tvEmptyOrder.setVisibility(View.VISIBLE);
+            layoutEmptyOrder.setVisibility(View.VISIBLE);
             orderRecyclerView.setVisibility(View.GONE);
         } else {
-            tvEmptyOrder.setVisibility(View.GONE);
+            layoutEmptyOrder.setVisibility(View.GONE);
             orderRecyclerView.setVisibility(View.VISIBLE);
             adapter = new OrderAdapter(this, orderList);
             orderRecyclerView.setAdapter(adapter);

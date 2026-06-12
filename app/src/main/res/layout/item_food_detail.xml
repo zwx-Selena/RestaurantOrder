@@ -12,7 +12,7 @@
         android:layout_width="40dp"
         android:layout_height="40dp"
         android:scaleType="centerCrop"
-        android:src="@drawable/food1" />
+        android:src="@drawable/ic_restaurant_placeholder" />
 
     <!-- 菜品信息 -->
     <LinearLayout
@@ -27,8 +27,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textSize="14sp"
-            android:textColor="@color/text_primary"
-            android:text="菜品名称" />
+            android:textColor="@color/text_primary" />
 
         <TextView
             android:id="@+id/tv_food_desc"
@@ -36,8 +35,7 @@
             android:layout_height="wrap_content"
             android:textSize="12sp"
             android:textColor="@color/text_secondary"
-            android:layout_marginTop="2dp"
-            android:text="菜品描述" />
+            android:layout_marginTop="2dp" />
     </LinearLayout>
 
     <!-- 数量和价格 -->
@@ -53,7 +51,7 @@
             android:layout_height="wrap_content"
             android:textSize="14sp"
             android:textColor="@color/red"
-            android:text="¥0.00" />
+            android:textStyle="bold" />
 
         <TextView
             android:id="@+id/tv_food_count"
@@ -61,7 +59,6 @@
             android:layout_height="wrap_content"
             android:textSize="12sp"
             android:textColor="@color/text_secondary"
-            android:layout_marginTop="2dp"
-            android:text="x1" />
+            android:layout_marginTop="2dp" />
     </LinearLayout>
 </LinearLayout>

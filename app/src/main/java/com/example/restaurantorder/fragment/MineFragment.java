@@ -9,6 +9,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -27,7 +28,7 @@ public class MineFragment extends Fragment {
     private TextView tvMineName;
     private TextView tvBalance;
     private Button btnRecharge;
-    private Button btnOrderHistory;
+    private LinearLayout btnOrderHistory;
 
     @Nullable
     @Override

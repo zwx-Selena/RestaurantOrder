@@ -9,72 +9,94 @@
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="56dp"
-        android:background="@color/primary_color"
-        android:elevation="4dp">
+        android:background="@color/background_card"
+        android:elevation="4dp"
+        android:paddingHorizontal="12dp">
 
         <ImageView
             android:id="@+id/iv_back"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
             android:layout_centerVertical="true"
-            android:layout_marginStart="16dp"
+            android:padding="8dp"
             android:src="@drawable/ic_back"
-            android:tint="@color/white"
-            android:clickable="true"
-            android:focusable="true" />
+            android:background="?attr/selectableItemBackgroundBorderless" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_centerInParent="true"
-            android:text="账户充值"
+            android:text="充值"
             android:textSize="18sp"
             android:textStyle="bold"
-            android:textColor="@color/white" />
+            android:textColor="@color/text_primary" />
 
     </RelativeLayout>
 
+    <!-- 充值卡片 -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
+        android:background="@drawable/bg_card_elevated"
         android:gravity="center"
-        android:layout_marginTop="48dp">
+        android:padding="32dp"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="40dp"
+        android:elevation="4dp">
+
+        <!-- 充值图标 -->
+        <ImageView
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:src="@android:drawable/ic_menu_add"
+            android:layout_marginBottom="20dp"
+            android:background="@drawable/bg_counter_circle"
+            android:padding="16dp" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="扫码充值"
-            android:textSize="20sp"
+            android:text="一键充值"
+            android:textSize="18sp"
             android:textStyle="bold"
             android:textColor="@color/text_primary" />
 
-        <ImageView
-            android:layout_width="200dp"
-            android:layout_height="200dp"
-            android:src="@drawable/qrcode"
-            android:layout_marginTop="24dp" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="¥10,000.00"
+            android:textSize="36sp"
+            android:textStyle="bold"
+            android:textColor="@color/primary_color"
+            android:layout_marginTop="12dp" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="扫描上方二维码进行充值"
+            android:text="点击下方按钮立即充值"
             android:textSize="14sp"
-            android:textColor="@color/text_secondary"
-            android:layout_marginTop="16dp" />
-
-        <!-- 一键充值按钮（演示用） -->
-        <Button
-            android:id="@+id/btn_recharge_10000"
-            android:layout_width="200dp"
-            android:layout_height="50dp"
-            android:layout_marginTop="32dp"
-            android:backgroundTint="@color/primary_color"
-            android:text="一键充值 10000 元"
-            android:textColor="@color/white"
-            android:textSize="16sp"
-            android:textStyle="bold" />
+            android:textColor="@color/text_hint"
+            android:layout_marginTop="8dp" />
 
     </LinearLayout>
+
+    <View
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <!-- 充值按钮 -->
+    <Button
+        android:id="@+id/btn_recharge_10000"
+        android:layout_width="match_parent"
+        android:layout_height="54dp"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginBottom="32dp"
+        android:background="@drawable/bg_button_primary"
+        android:text="立即充值 ¥10,000"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="@color/text_on_primary" />
 
 </LinearLayout>

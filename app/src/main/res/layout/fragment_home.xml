@@ -5,30 +5,58 @@
     android:orientation="vertical"
     android:background="@color/background">
 
-    <!-- 顶部标题栏 -->
+    <!-- 顶部渐变标题栏 -->
     <RelativeLayout
         android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:background="@color/primary_color"
-        android:elevation="4dp">
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_gradient_header"
+        android:paddingTop="24dp"
+        android:paddingBottom="32dp"
+        android:paddingHorizontal="20dp">
 
+        <!-- 欢迎文字 -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_centerInParent="true"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
             android:text="美食订餐"
-            android:textSize="18sp"
+            android:textSize="26sp"
             android:textStyle="bold"
-            android:textColor="@color/white" />
+            android:textColor="@color/text_on_primary"
+            android:letterSpacing="0.05" />
+
+        <!-- 搜索图标 -->
+        <ImageView
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:padding="4dp"
+            android:src="@android:drawable/ic_menu_search"
+            android:background="?attr/selectableItemBackgroundBorderless" />
 
     </RelativeLayout>
+
+    <!-- 热门推荐标题 -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="热门推荐"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:textColor="@color/text_primary"
+        android:paddingHorizontal="20dp"
+        android:paddingVertical="12dp" />
 
     <!-- 餐馆列表 -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/restaurant_recycler_view"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:paddingHorizontal="12dp"
-        android:paddingVertical="12dp" />
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:paddingHorizontal="16dp"
+        android:clipToPadding="false"
+        android:paddingBottom="16dp" />
 
 </LinearLayout>

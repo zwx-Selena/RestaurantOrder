@@ -1,117 +1,189 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="@color/background">
+    android:background="@color/background"
+    android:fillViewport="true">
 
-    <!-- 个人信息头部 -->
-    <RelativeLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@color/primary_color"
-        android:padding="32dp">
-
-        <!-- 右上角设置 -->
-        <ImageView
-            android:id="@+id/iv_settings"
-            android:layout_width="24dp"
-            android:layout_height="24dp"
-            android:src="@drawable/ic_settings"
-            android:layout_alignParentEnd="true"
-            android:layout_alignParentTop="true"
-            android:clickable="true"
-            android:focusable="true"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            app:tint="@color/white" />
-
-        <!-- 头像 -->
-        <de.hdodenhof.circleimageview.CircleImageView
-            android:id="@+id/iv_avatar"
-            android:layout_width="80dp"
-            android:layout_height="80dp"
-            android:src="@drawable/ic_mine"
-            android:layout_centerHorizontal="true"
-            android:clickable="true"
-            android:focusable="true"
-            android:background="?attr/selectableItemBackgroundBorderless" />
-
-        <!-- 用户名【加id：tv_mine_name】 -->
-        <TextView
-            android:id="@+id/tv_mine_name"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="用户"
-            android:textSize="20sp"
-            android:textStyle="bold"
-            android:textColor="@color/white"
-            android:gravity="center"
-            android:layout_below="@id/iv_avatar"
-            android:layout_marginTop="16dp" />
-
-    </RelativeLayout>
-
-    <!-- 余额区域 -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:background="@color/white"
-        android:padding="16dp"
-        android:layout_marginTop="16dp"
-        android:gravity="center_vertical">
+        android:orientation="vertical">
 
-        <TextView
-            android:layout_width="wrap_content"
+        <!-- 个人信息头部 - 渐变背景 -->
+        <RelativeLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/balance"
-            android:textSize="16sp"
-            android:textColor="@color/text_primary" />
+            android:background="@drawable/bg_gradient_header"
+            android:paddingTop="40dp"
+            android:paddingBottom="48dp"
+            android:paddingHorizontal="20dp">
 
-        <TextView
-            android:id="@+id/tv_balance"
-            android:layout_width="0dp"
+            <!-- 右上角设置 -->
+            <ImageView
+                android:id="@+id/iv_settings"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:src="@drawable/ic_settings"
+                android:layout_alignParentEnd="true"
+                android:layout_alignParentTop="true"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:tint="@color/text_on_primary" />
+
+            <!-- 头像容器 -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerHorizontal="true"
+                android:orientation="vertical"
+                android:gravity="center_horizontal">
+
+                <!-- 头像 -->
+                <de.hdodenhof.circleimageview.CircleImageView
+                    android:id="@+id/iv_avatar"
+                    android:layout_width="88dp"
+                    android:layout_height="88dp"
+                    android:src="@drawable/ic_mine"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    app:civ_border_width="3dp"
+                    app:civ_border_color="#FFFFFFFF" />
+
+                <!-- 用户名 -->
+                <TextView
+                    android:id="@+id/tv_mine_name"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="美食家"
+                    android:textSize="22sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/text_on_primary"
+                    android:layout_marginTop="12dp" />
+
+                <!-- 个性签名 -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="吃遍天下美食~"
+                    android:textSize="13sp"
+                    android:textColor="#B3FFFFFF"
+                    android:layout_marginTop="4dp" />
+
+            </LinearLayout>
+
+        </RelativeLayout>
+
+        <!-- 余额卡片 -->
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="0.00"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            android:textColor="@color/red"
-            android:gravity="end" />
+            android:orientation="vertical"
+            android:background="@drawable/bg_balance_card"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="-24dp"
+            android:padding="20dp"
+            android:elevation="8dp">
 
-        <Button
-            android:id="@+id/btn_recharge"
-            android:layout_width="wrap_content"
-            android:layout_height="32dp"
-            android:text="@string/recharge"
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="我的余额"
+                android:textSize="14sp"
+                android:textColor="@color/text_secondary" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginTop="8dp">
+
+                <TextView
+                    android:id="@+id/tv_balance"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="¥0.00"
+                    android:textSize="32sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/text_primary" />
+
+                <Button
+                    android:id="@+id/btn_recharge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:background="@drawable/bg_button_primary"
+                    android:text="充值"
+                    android:textSize="14sp"
+                    android:textColor="@color/text_on_primary"
+                    android:paddingHorizontal="20dp" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- 功能菜单 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card_elevated"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="16dp"
+            android:paddingVertical="8dp"
+            android:elevation="4dp">
+
+            <!-- 订单历史 -->
+            <LinearLayout
+                android:id="@+id/btn_order_history"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="20dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="?attr/selectableItemBackground">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@android:drawable/ic_menu_recent_history"
+                    android:layout_marginEnd="16dp"
+                    android:tint="@color/primary_color" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="订单历史"
+                    android:textSize="16sp"
+                    android:textColor="@color/text_primary" />
+
+                <ImageView
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:src="@drawable/ic_arrow_right" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- 版本信息 -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="美食订餐 v1.0"
             android:textSize="12sp"
-            android:paddingHorizontal="12dp"
-            android:background="@drawable/btn_click_ripple"
-            android:textColor="@color/white"
-            android:layout_marginStart="16dp" />
+            android:textColor="@color/text_hint"
+            android:gravity="center"
+            android:layout_marginTop="32dp"
+            android:layout_marginBottom="16dp" />
 
     </LinearLayout>
 
-    <!-- 订单历史 -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:background="@color/white"
-        android:layout_marginTop="16dp">
-
-        <Button
-            android:id="@+id/btn_order_history"
-            android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:text="@string/order_history"
-            android:textSize="16sp"
-            android:background="?attr/selectableItemBackground"
-            android:textColor="@color/text_primary"
-            android:gravity="start|center_vertical"
-            android:paddingHorizontal="16dp" />
-
-    </LinearLayout>
-
-</LinearLayout>
+</ScrollView>

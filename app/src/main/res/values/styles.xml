@@ -3,15 +3,42 @@
     <style name="Theme.RestaurantOrder.NoActionBar" parent="Theme.MaterialComponents.DayNight.NoActionBar">
         <!-- Primary brand color. -->
         <item name="colorPrimary">@color/primary_color</item>
-        <item name="colorPrimaryVariant">@color/primary_color</item>
-        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryVariant">@color/primary_dark</item>
+        <item name="colorOnPrimary">@color/text_on_primary</item>
         <!-- Secondary brand color. -->
-        <item name="colorSecondary">@color/primary_color</item>
-        <item name="colorSecondaryVariant">@color/primary_color</item>
-        <item name="colorOnSecondary">@color/white</item>
-        <!-- Status bar color. 把状态栏也改成橙色，和你的界面统一 -->
+        <item name="colorSecondary">@color/accent_color</item>
+        <item name="colorSecondaryVariant">@color/accent_light</item>
+        <item name="colorOnSecondary">@color/text_primary</item>
+        <!-- Status bar color -->
         <item name="android:statusBarColor">@color/primary_color</item>
-        <!-- 状态栏文字颜色改成白色 -->
         <item name="android:windowLightStatusBar">false</item>
+        <!-- 背景色 -->
+        <item name="android:windowBackground">@color/background</item>
+    </style>
+
+    <!-- 底部导航栏文字样式 - 选中 -->
+    <style name="BottomNavTextActive" parent="TextAppearance.MaterialComponents.Caption">
+        <item name="android:textSize">12sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+    <!-- 底部导航栏文字样式 - 未选中 -->
+    <style name="BottomNavTextInactive" parent="TextAppearance.MaterialComponents.Caption">
+        <item name="android:textSize">11sp</item>
+    </style>
+
+    <!-- 按钮样式 - 主要 -->
+    <style name="ButtonPrimary" parent="Widget.MaterialComponents.Button">
+        <item name="backgroundTint">@null</item>
+        <item name="android:background">@drawable/bg_button_primary</item>
+        <item name="android:textColor">@color/text_on_primary</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <!-- 卡片样式 -->
+    <style name="CardStyle" parent="Widget.MaterialComponents.CardView">
+        <item name="cardCornerRadius">16dp</item>
+        <item name="cardElevation">4dp</item>
+        <item name="cardBackgroundColor">@color/background_card</item>
     </style>
 </resources>

@@ -3,9 +3,10 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="8dp"
+    android:layout_marginBottom="12dp"
     android:elevation="2dp"
-    app:cardCornerRadius="8dp">
+    app:cardCornerRadius="14dp"
+    app:cardBackgroundColor="@color/background_card">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -13,6 +14,7 @@
         android:orientation="vertical"
         android:padding="16dp">
 
+        <!-- 顶部：订单号和状态 -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -25,57 +27,88 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:textSize="14sp"
-                android:textColor="@color/text_primary"
-                android:textStyle="bold" />
+                android:textColor="@color/text_secondary"
+                android:text="订单号：123456" />
 
             <TextView
                 android:id="@+id/tv_status"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textSize="14sp"
+                android:textSize="12sp"
                 android:textColor="@color/green"
-                android:textStyle="bold" />
+                android:textStyle="bold"
+                android:background="@drawable/bg_status_completed"
+                android:text="已完成" />
 
         </LinearLayout>
 
-        <!-- 新增：餐馆名称 -->
+        <!-- 餐馆名称 -->
         <TextView
             android:id="@+id/tv_restaurant_name"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textSize="14sp"
-            android:textColor="@color/primary_color"
+            android:textSize="16sp"
+            android:textColor="@color/text_primary"
             android:textStyle="bold"
-            android:layout_marginTop="4dp"
+            android:layout_marginTop="10dp"
             android:visibility="gone" />
 
+        <!-- 下单时间 -->
         <TextView
             android:id="@+id/tv_create_time"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textSize="12sp"
-            android:textColor="@color/text_secondary"
+            android:textColor="@color/text_hint"
             android:layout_marginTop="4dp" />
 
+        <!-- 菜品信息 -->
         <TextView
             android:id="@+id/tv_foods"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textSize="14sp"
             android:textColor="@color/text_primary"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="10dp"
             android:maxLines="2"
             android:ellipsize="end" />
 
-        <TextView
-            android:id="@+id/tv_total_price"
+        <!-- 分割线 -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/divider"
+            android:layout_marginVertical="12dp" />
+
+        <!-- 底部：总价 -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textSize="16sp"
-            android:textColor="@color/red"
-            android:textStyle="bold"
-            android:gravity="end"
-            android:layout_marginTop="8dp" />
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="实付："
+                android:textSize="14sp"
+                android:textColor="@color/text_secondary" />
+
+            <TextView
+                android:id="@+id/tv_total_price"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="18sp"
+                android:textColor="@color/red"
+                android:textStyle="bold"
+                android:text="¥0.00" />
+
+        </LinearLayout>
 
     </LinearLayout>
 

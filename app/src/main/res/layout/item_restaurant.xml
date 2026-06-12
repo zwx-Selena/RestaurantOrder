@@ -3,58 +3,64 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="8dp"
-    android:background="@drawable/card_click_ripple"
+    android:layout_marginBottom="12dp"
     android:clickable="true"
     android:focusable="true"
-    android:elevation="2dp"
-    app:cardCornerRadius="8dp">
+    android:elevation="4dp"
+    app:cardCornerRadius="16dp"
+    app:cardBackgroundColor="@color/background_card">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:padding="12dp">
+        android:orientation="vertical">
 
+        <!-- 餐馆图片 -->
         <ImageView
             android:id="@+id/iv_restaurant"
-            android:layout_width="80dp"
-            android:layout_height="80dp"
+            android:layout_width="match_parent"
+            android:layout_height="140dp"
             android:scaleType="centerCrop"
-            android:layout_marginEnd="12dp" />
+            android:src="@drawable/ic_restaurant_placeholder" />
 
+        <!-- 信息区域 -->
         <LinearLayout
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:padding="16dp">
 
+            <!-- 餐馆名称 -->
             <TextView
                 android:id="@+id/tv_name"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textSize="16sp"
+                android:textSize="18sp"
                 android:textStyle="bold"
                 android:textColor="@color/text_primary"
                 android:maxLines="1"
                 android:ellipsize="end" />
 
+            <!-- 描述 -->
             <TextView
                 android:id="@+id/tv_description"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textSize="12sp"
+                android:textSize="13sp"
                 android:textColor="@color/text_secondary"
                 android:maxLines="1"
                 android:ellipsize="end"
                 android:layout_marginTop="4dp" />
 
+            <!-- 底部信息栏 -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:layout_marginTop="8dp">
+                android:gravity="center_vertical"
+                android:layout_marginTop="12dp">
 
+                <!-- 评分标签 -->
                 <TextView
                     android:id="@+id/tv_rating"
                     android:layout_width="wrap_content"
@@ -62,23 +68,34 @@
                     android:textSize="12sp"
                     android:textColor="@color/accent_color"
                     android:drawableLeft="@drawable/ic_star"
-                    android:drawablePadding="2dp" />
+                    android:drawablePadding="4dp"
+                    android:background="@drawable/bg_chip_tag"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="4dp" />
 
+                <!-- 月售 -->
                 <TextView
                     android:id="@+id/tv_sales"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textSize="12sp"
                     android:textColor="@color/text_secondary"
-                    android:layout_marginStart="12dp" />
+                    android:layout_marginStart="8dp" />
 
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+
+                <!-- 配送时间 -->
                 <TextView
                     android:id="@+id/tv_delivery_time"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textSize="12sp"
-                    android:textColor="@color/text_secondary"
-                    android:layout_marginStart="12dp" />
+                    android:textColor="@color/primary_color"
+                    android:drawableLeft="@android:drawable/ic_menu_recent_history"
+                    android:drawablePadding="4dp" />
 
             </LinearLayout>
 
